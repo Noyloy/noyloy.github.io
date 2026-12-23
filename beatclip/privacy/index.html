@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BeatClip Privacy Policy</title>
+  <link rel="canonical" href="https://noyloy.github.io/beatclip/privacy/">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">BeatClip</div>
+      <h1>BeatClip Privacy Policy</h1>
+      <p class="meta">Effective date: 23 December 2026<br>
+      Developer: Noy Levi (individual developer)<br>
+      App: BeatClip (<code>io.github.noyloy.beatclip</code>)<br>
+      Policy URL: https://noyloy.github.io/beatclip/privacy/<br>
+      Contact: <a href="mailto:noyloy@mail.grok.com">noyloy@mail.grok.com</a></p>
+    </header>
+
+    <h2>1. Summary</h2>
+
+    <p>BeatClip is an offline Android app that turns photos, videos, and music files stored on your phone into short, beat-synced video clips.</p>
+
+    <p><strong>100% on-device and offline.</strong> Your photos, videos, songs, and all analysis results are processed locally on your phone. The release version of BeatClip does not request internet or network-access permissions, does not connect to remote servers, and cannot upload your media or analysis results. I never receive, collect, store on remote servers, sell, or share your data. (See Section 6 for how Android's own device backup works.)</p>
+
+    <p>This version of BeatClip has no user accounts, no advertising SDKs, no analytics SDKs, no crash-reporting SDKs, no over-the-air updates, and no in-app purchases.</p>
+
+    <h2>2. Permissions BeatClip Requests and Why</h2>
+
+    <p>BeatClip uses only the on-device permissions below:</p>
+
+    <ul>
+<li><strong>Photos and videos (<code>READ_MEDIA_IMAGES</code> and <code>READ_MEDIA_VIDEO</code> on Android 13+; <code>READ_EXTERNAL_STORAGE</code> on Android 12 and older):</strong> Used for two on-device features when you grant access:
+<ul>
+<li><strong>Suggested clips on Home:</strong> BeatClip scans camera photos and videos (under <code>DCIM/</code> or <code>Camera</code>) from the last 180 days (leaving out videos longer than 90 seconds from suggestions) to group recent moments (such as a day, a weekend, a multi-day trip, or a month) and pair them with eligible songs on your phone so you can preview a suggested clip and tap <strong>"Make it"</strong> to create it. When full photo and video access is granted, BeatClip may also run low-priority on-device background jobs (when your media library changes or once a day, subject to battery, storage, and temperature limits) to keep Home suggestions fresh, score thumbnails (including counting faces to spot group moments), and pre-analyze a few likely local songs while the app is closed and the phone is charging or idle.</li>
+<li><strong>In-app media browsing:</strong> When you create or edit a clip, BeatClip lets you browse supported photos and videos across your phone's folders and albums (with All, Photos, and Videos filters).</li>
+</ul> To find, group, filter, and orient items properly, BeatClip checks basic Android media library details (folder or album name and path, capture or added/modified date, file size, file type, dimensions, and video duration). BeatClip reads a photo's EXIF data only for orientation (to rotate it properly) and does not request location permission.</li>
+<li><strong>Limited photo and video access (<code>READ_MEDIA_VISUAL_USER_SELECTED</code> on Android 14+):</strong> Lets you allow access only to specific photos and videos you select ("Allow limited") instead of your full library. Under limited access, BeatClip works only with your selected items and does not run background suggestion jobs.</li>
+<li><strong>Music and audio (<code>READ_MEDIA_AUDIO</code> on Android 13+; <code>READ_EXTERNAL_STORAGE</code> on Android 12 and older):</strong> Used to list music files stored on your phone so BeatClip can pair eligible songs with Home suggestions and let you preview and choose a song. BeatClip filters for supported audio files between 30 seconds and 6 minutes (360 seconds) long and excludes ringtones, alarms, notifications, podcasts, and voice or call recordings.</li>
+<li><strong>Vibration (<code>VIBRATE</code>):</strong> Used for short vibrations timed to beats and cuts while previewing or editing a clip (when playing on the phone's built-in speaker and when Android's Reduce Motion setting is off) and for touch feedback. All vibration stays on your device.</li>
+</ul>
+
+    <p>BeatClip does <strong>not</strong> request internet or network-access permissions (<code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> are removed from release builds). BeatClip also does not request location, camera, microphone, contacts, notification, or broad file-management (<code>MANAGE_EXTERNAL_STORAGE</code>) permissions.</p>
+
+    <h2>3. Choosing Media Without Broad Access</h2>
+
+    <p>You do not have to grant broad access to your photo, video, or music library to use BeatClip:</p>
+
+    <ul>
+<li>On the permission screen, choosing <strong>"I'll pick them myself"</strong> skips the broad permission request.</li>
+<li>Without broad photo and video access, you can still make clips by choosing photos and videos through the Android system Photo Picker (for example, using <strong>"Pick my own"</strong> on Home, <strong>"I'll pick them myself"</strong> on the Media step, or <strong>"Add from your phone"</strong> when adding items).</li>
+<li>Without music and audio permission, you can still choose a music file saved on your phone using the Android system file picker (for example, via <strong>"Choose song"</strong> or <strong>"Find another file..."</strong>).</li>
+<li>On Android 14 and newer, choosing <strong>"Allow limited"</strong> gives BeatClip access only to the photos and videos you select.</li>
+</ul>
+
+    <p>You can change or revoke any permission at any time in your Android system settings (or from <strong>Settings &gt; Photos and music access</strong> inside BeatClip).</p>
+
+    <h2>4. Bundled On-Device Models</h2>
+
+    <p>BeatClip includes five machine-learning models packaged inside the app, running entirely on your device using the on-device LiteRT runtime (nothing is downloaded at runtime):</p>
+
+    <ul>
+<li><strong>Beat detection (Beat This! small0):</strong> Detects beats and downbeats in your song to time cuts to the rhythm.</li>
+<li><strong>Vocal detection (EventClip vocal TCN):</strong> Detects vocal sections in your song to help pace the clip.</li>
+<li><strong>Image understanding (TinyCLIP):</strong> Analyzes photo visuals on-device to help choose and arrange shots.</li>
+<li><strong>Face detection (MediaPipe BlazeFace):</strong> Detects face locations to frame photos cleanly and counts faces on thumbnails to spot group moments for suggestions. BeatClip does not perform face recognition or identify people.</li>
+<li><strong>Saliency detection (U2-Net-p):</strong> Identifies the main subject in photos to help crop and frame shots.</li>
+</ul>
+
+    <p>All inputs and outputs of these models are processed on your device and are never uploaded or shared.</p>
+
+    <h2>5. Saved Clips, Sharing, and External Links</h2>
+
+    <ul>
+<li><strong>Saving clips:</strong> When you save a finished clip on Android 10 and newer, BeatClip writes the MP4 video to your phone's shared storage under <strong><code>Movies/BeatClip</code></strong>. You can also choose to open a saved clip in your phone's gallery or video player app.</li>
+<li><strong>Sharing clips:</strong> Sharing is always your choice. When you tap <strong>Share</strong> (after an informational music-copyright reminder on the first share of a clip), BeatClip hands the exported video file to the standard Android share sheet. Any app or service you choose to share with receives the file directly from your device and is governed by that third party's own privacy policy and terms, outside BeatClip.</li>
+<li><strong>External links in Settings:</strong> Tapping <strong>Privacy</strong> / <strong>Privacy policy</strong> or <strong>Terms of use</strong> in Settings opens the web page in your phone's browser, outside BeatClip. Viewing <strong>Open-source licenses</strong> under <strong>Settings &gt; About</strong> works completely offline inside the app.</li>
+</ul>
+
+    <h2>6. Locally Stored Settings, App Data, and Backups</h2>
+
+    <p>BeatClip stores the following data locally on your phone in the app's private storage:</p>
+
+    <ul>
+<li>App preferences (such as theme choice and onboarding or suggestion state).</li>
+<li>Clip projects (including your clip names, copies of media imported into clips, edits such as crops and trims, and private clip exports).</li>
+<li>On-device analysis caches (such as photo framing data, face positions, visual features, song beat and vocal analysis results, and cached clip-list summaries) and local Home suggestion data (including thumbnail quality scores and face counts).</li>
+<li>Cached thumbnails and video trim frames in the app's private cache folder.</li>
+</ul>
+
+    <p>BeatClip does not upload any of this data, and I never receive it.</p>
+
+    <p><strong>Android backups and device transfers:</strong> BeatClip turns off Android's standard app backup setting and excludes its clip project folders, private export folders, and Home suggestion folders from Android backup and device-to-device transfer rules. However, on Android 12 and newer, Android's own cloud backup or phone-to-phone transfer (if turned on in your phone's system settings) may still copy some remaining private app data (such as app preferences, cached photo and song analysis data, and cached clip-list summaries) to your Google account backup or new phone. This is handled by Android, not by BeatClip.</p>
+
+    <p>You can remove all app-private data at any time by clearing BeatClip's storage in Android settings or uninstalling the app. Deleting a clip inside BeatClip removes its private project files; clips you already saved to <code>Movies/BeatClip</code> remain in your phone's gallery until you delete them.</p>
+
+    <h2>7. Children</h2>
+
+    <p>BeatClip does not collect personal data from users of any age.</p>
+
+    <p>BeatClip is intended for users aged 13 and over and is not directed at children under 13.</p>
+
+    <h2>8. Changes to This Policy</h2>
+
+    <p>If BeatClip's features, permissions, or data practices change in a future version, I will update this Privacy Policy and post the updated version with a new effective date at https://noyloy.github.io/beatclip/privacy/.</p>
+
+    <h2>9. Contact</h2>
+
+    <p>If you have questions about this Privacy Policy or BeatClip, please contact:</p>
+
+    <ul>
+<li><strong>Developer:</strong> Noy Levi (individual developer)</li>
+<li><strong>Email:</strong> <a href="mailto:noyloy@mail.grok.com">noyloy@mail.grok.com</a></li>
+</ul>
+
+    <footer>
+      BeatClip is an Android app.
+    </footer>
+  </main>
+</body>
+</html>
